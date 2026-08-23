@@ -1,0 +1,17 @@
+# Student and attendance data
+Attendance/
+StudentDetails/
+
+# Face recognition training data
+TrainingImage/
+TrainingImageLabel/
+
+# CSV data files
+*.csv
+
+# Windows shortcut
+*.lnk
+
+# Python cache
+__pycache__/
+*.pyc
