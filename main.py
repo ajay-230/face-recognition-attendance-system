@@ -288,12 +288,17 @@ def TrackImages():
                 ts = time.time()
                 date = datetime.datetime.fromtimestamp(ts).strftime('%d-%m-%Y')
                 timeStamp = datetime.datetime.fromtimestamp(ts).strftime('%H:%M:%S')
-                aa = df.loc[df['SERIAL NO.'] == serial]['NAME'].values
-                ID = df.loc[df['SERIAL NO.'] == serial]['ID'].values
-                ID = str(ID)
-                ID = ID[1:-1]
-                bb = str(aa)
-                bb = bb[2:-2]
+                
+                aa = df.loc[df['SERIAL NO.'] == serial, 'NAME']
+                ID = df.loc[df['SERIAL NO.'] == serial, 'ID']
+
+                if not aa.empty and not ID.empty:
+                 bb = str(aa.iloc[0]).strip()
+                 ID = str(ID.iloc[0]).strip()
+                else:
+                 bb = "Unknown"
+                 ID = ""
+
                 attendance = [str(ID), '', bb, '', str(date), '', str(timeStamp)]
 
             else:
